@@ -98,6 +98,72 @@ def agregar_inventario():
     print(f"Producto '{nombre}' agregado correctamente en {sede}.")
 
 
+def consultar_inventario():
+    """Muestra todas las prendas registradas en el inventario."""
+    print("\n=== INVENTARIO ACTUAL ===")
+    if len(inventario) == 0:
+        print("El inventario está vacío.")
+        return
+
+    for i in range(len(inventario)):
+        producto = inventario[i]
+        print(
+            f"{i + 1}. [{producto[0]}] {producto[1]} | "
+            f"Cantidad: {producto[2]} | Precio: ${producto[3]:,.0f}"
+        )
+
+
+def editar_inventario():
+    """Permite modificar el nombre, la cantidad o el precio de un producto."""
+    print("\n=== EDITAR INVENTARIO ===")
+    if len(inventario) == 0:
+        print("No hay productos para editar.")
+        return
+
+    consultar_inventario()
+
+    try:
+        indice = int(input("\nIngrese el número del producto a editar: ")) - 1
+    except ValueError:
+        print("Por favor, ingrese un número válido.")
+        return
+
+    if indice < 0 or indice >= len(inventario):
+        print("Número de producto no válido.")
+        return
+
+    producto = inventario[indice]
+    print(f"\nEditando: {producto[1]} ({producto[0]})")
+
+    nuevo_nombre = input(f"Nuevo nombre (Enter para dejar '{producto[1]}'): ").strip()
+    if nuevo_nombre:
+        producto[1] = nuevo_nombre
+
+    nueva_cantidad = input(f"Nueva cantidad (Enter para dejar {producto[2]}): ").strip()
+    if nueva_cantidad:
+        try:
+            cant = int(nueva_cantidad)
+            if cant >= 0:
+                producto[2] = cant
+            else:
+                print("La cantidad no puede ser negativa. Se mantiene la anterior.")
+        except ValueError:
+            print("Valor inválido. Se mantiene la cantidad anterior.")
+
+    nuevo_precio = input(f"Nuevo precio (Enter para dejar {producto[3]}): ").strip()
+    if nuevo_precio:
+        try:
+            prec = float(nuevo_precio)
+            if prec >= 0:
+                producto[3] = prec
+            else:
+                print("El precio no puede ser negativo. Se mantiene el anterior.")
+        except ValueError:
+            print("Valor inválido. Se mantiene el precio anterior.")
+
+    print("Producto actualizado correctamente.")
+
+
 def menu_principal():
     """Ejecuta el ciclo principal del menú de opciones."""
     while True:
@@ -105,11 +171,17 @@ def menu_principal():
         print("   SISTEMA DE INVENTARIO LEATHER-FASHION  ")
         print("==========================================")
         print("1. Agregar inventario")
+        print("2. Consultar inventario")
+        print("3. Editar inventario")
         print("6. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
         if opcion == "1":
             agregar_inventario()
+        elif opcion == "2":
+            consultar_inventario()
+        elif opcion == "3":
+            editar_inventario()
         elif opcion == "6":
             print("Saliendo del sistema. ¡Hasta luego!")
             break
