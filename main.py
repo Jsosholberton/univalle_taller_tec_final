@@ -164,6 +164,43 @@ def editar_inventario():
     print("Producto actualizado correctamente.")
 
 
+def registrar_venta():
+    """Registra la salida o venta de un producto descontando su cantidad."""
+    print("\n=== REGISTRAR VENTA / SALIDA ===")
+    if len(inventario) == 0:
+        print("No hay productos en el inventario.")
+        return
+
+    consultar_inventario()
+
+    try:
+        indice = int(input("\nNúmero del producto vendido: ")) - 1
+        cantidad_venta = int(input("Cantidad vendida: "))
+    except ValueError:
+        print("Error: ingrese números válidos.")
+        return
+
+    if indice < 0 or indice >= len(inventario):
+        print("Número de producto no válido.")
+        return
+
+    if cantidad_venta <= 0:
+        print("La cantidad a vender debe ser mayor que cero.")
+        return
+
+    producto = inventario[indice]
+    if cantidad_venta > producto[2]:
+        print(f"Stock insuficiente. Solo hay {producto[2]} unidades disponibles.")
+        return
+
+    producto[2] -= cantidad_venta
+    total = cantidad_venta * producto[3]
+    print(
+        f"Venta registrada: {cantidad_venta} x {producto[1]}. "
+        f"Total: ${total:,.0f}. Stock restante: {producto[2]}."
+    )
+
+
 def menu_principal():
     """Ejecuta el ciclo principal del menú de opciones."""
     while True:
@@ -173,6 +210,7 @@ def menu_principal():
         print("1. Agregar inventario")
         print("2. Consultar inventario")
         print("3. Editar inventario")
+        print("4. Registrar venta / salida")
         print("6. Salir")
 
         opcion = input("Seleccione una opción: ").strip()
@@ -182,6 +220,8 @@ def menu_principal():
             consultar_inventario()
         elif opcion == "3":
             editar_inventario()
+        elif opcion == "4":
+            registrar_venta()
         elif opcion == "6":
             print("Saliendo del sistema. ¡Hasta luego!")
             break
