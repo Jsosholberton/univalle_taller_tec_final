@@ -201,6 +201,35 @@ def registrar_venta():
     )
 
 
+def vista_cliente():
+    """Muestra el catálogo por sede indicando disponibilidad, cantidad y precio."""
+    print("\n=== OPCIÓN CLIENTE - CATÁLOGO POR SEDE ===")
+    if len(inventario) == 0:
+        print("Aún no hay prendas registradas en el sistema.")
+        return
+
+    sede = seleccionar_sede()
+    print(f"\nProductos en {sede}:")
+    encontrados = False
+
+    for producto in inventario:
+        if producto[0] == sede:
+            encontrados = True
+            estado = "Disponible" if producto[2] > 0 else "Agotado"
+            print(
+                f"- {producto[1]} | Estado: {estado} | "
+                f"Cantidad: {producto[2]} | Precio: ${producto[3]:,.0f}"
+            )
+
+    if not encontrados:
+        print("No hay prendas registradas en esta sede.")
+
+
+# ==============================================================================
+# MENÚ PRINCIPAL
+# ==============================================================================
+
+
 def menu_principal():
     """Ejecuta el ciclo principal del menú de opciones."""
     while True:
@@ -211,9 +240,11 @@ def menu_principal():
         print("2. Consultar inventario")
         print("3. Editar inventario")
         print("4. Registrar venta / salida")
+        print("5. Opción Cliente (ver prendas por sede)")
         print("6. Salir")
 
-        opcion = input("Seleccione una opción: ").strip()
+        opcion = input("Seleccione una opción (1-6): ").strip()
+
         if opcion == "1":
             agregar_inventario()
         elif opcion == "2":
@@ -222,6 +253,8 @@ def menu_principal():
             editar_inventario()
         elif opcion == "4":
             registrar_venta()
+        elif opcion == "5":
+            vista_cliente()
         elif opcion == "6":
             print("Saliendo del sistema. ¡Hasta luego!")
             break
