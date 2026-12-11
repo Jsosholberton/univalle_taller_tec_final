@@ -25,9 +25,21 @@ SEDES = [
     "Medellín (Línea Equina y Talabartería)",
 ]
 
-# Arreglo principal de inventario.
+# Arreglo principal de inventario con semilla de datos inicial.
 # Cada elemento es una lista con: [sede, nombre_prenda, cantidad, precio]
-inventario = []
+inventario = [
+    ["Yumbo (Sede Principal)", "Chaqueta de cuero clásica", 18, 380000.0],
+    ["Yumbo (Sede Principal)", "Botas de cuero artesanal", 12, 260000.0],
+    ["Cali (Sede Comercial 1)", "Pantalón en cuero fino", 10, 310000.0],
+    ["Cali (Sede Comercial 1)", "Billetera de cuero premium", 25, 85000.0],
+    ["Cali (Sede Comercial 2)", "Cinturón trenzado en cuero", 20, 75000.0],
+    ["Cali (Sede Comercial 2)", "Bolso manos libres de cuero", 8, 220000.0],
+    ["Medellín (Moda y Marroquinería)", "Chaqueta biker en cuero", 14, 420000.0],
+    ["Medellín (Moda y Marroquinería)", "Morral ejecutivo de cuero", 9, 340000.0],
+    ["Medellín (Línea Equina y Talabartería)", "Montura para caballo ergonómica", 5, 1350000.0],
+    ["Medellín (Línea Equina y Talabartería)", "Riendas y cabezada en cuero tratado", 11, 195000.0],
+    ["Medellín (Línea Equina y Talabartería)", "Aperos completos de exhibición", 4, 480000.0],
+]
 
 
 # ==============================================================================
